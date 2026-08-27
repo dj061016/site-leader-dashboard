@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>현장소장 리더십 대시보드</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Site Leader Dashboard</p>
+        <h1>현장소장을 위한 업무 관리 대시보드</h1>
+        <p class="hero-copy">일정, 팀, 안전, 진행률, 메모를 한 곳에서 빠르게 확인하고 관리하세요.</p>
+      </div>
+      <div class="hero-badge">
+        <span>오늘 기준</span>
+        <strong id="todayLabel"></strong>
+      </div>
+    </header>
+
+    <main class="content-grid">
+      <section class="panel panel-wide">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Dashboard</p>
+            <h2>주요 현황</h2>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card accent-blue">
+            <span>오늘 일정</span>
+            <strong id="todayScheduleCount">0건</strong>
+            <small id="todayScheduleSummary">등록된 일정이 없습니다.</small>
+          </article>
+          <article class="stat-card accent-green">
+            <span>팀 상태</span>
+            <strong id="teamStatusCount">0명</strong>
+            <small id="teamStatusSummary">팀원을 등록해 주세요.</small>
+          </article>
+          <article class="stat-card accent-orange">
+            <span>안전 점검</span>
+            <strong id="safetyStatusCount">0%</strong>
+            <small id="safetyStatusSummary">점검 항목을 확인해 주세요.</small>
+          </article>
+          <article class="stat-card accent-purple">
+            <span>전체 진행률</span>
+            <strong id="overallProgressCount">0%</strong>
+            <small id="overallProgressSummary">프로젝트 진행률을 입력해 주세요.</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Schedule</p>
+            <h2>일정 관리</h2>
+          </div>
+        </div>
+        <form id="scheduleForm" class="stack-form">
+          <input type="text" name="title" placeholder="일정 제목" required>
+          <div class="form-row">
+            <input type="date" name="date" required>
+            <select name="type" required>
+              <option value="daily">일일</option>
+              <option value="weekly">주간</option>
+              <option value="monthly">월간</option>
+            </select>
+          </div>
+          <button type="submit" class="primary-button">일정 추가</button>
+        </form>
+        <div class="segmented-control" id="scheduleFilters">
+          <button type="button" class="active" data-filter="daily">일일</button>
+          <button type="button" data-filter="weekly">주간</button>
+          <button type="button" data-filter="monthly">월간</button>
+        </div>
+        <ul id="scheduleList" class="item-list"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Team</p>
+            <h2>팀원 관리</h2>
+          </div>
+        </div>
+        <form id="teamForm" class="stack-form">
+          <input type="text" name="name" placeholder="이름" required>
+          <div class="form-row">
+            <input type="text" name="role" placeholder="역할" required>
+            <input type="tel" name="contact" placeholder="연락처" required>
+          </div>
+          <button type="submit" class="primary-button">팀원 등록</button>
+        </form>
+        <ul id="teamList" class="item-list"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Safety</p>
+            <h2>안전 점검 체크리스트</h2>
+          </div>
+        </div>
+        <form id="safetyForm" class="stack-form">
+          <input type="text" name="title" placeholder="점검 항목 추가" required>
+          <button type="submit" class="primary-button">항목 추가</button>
+        </form>
+        <ul id="safetyList" class="item-list checklist"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Reporting</p>
+            <h2>진행상황 리포트</h2>
+          </div>
+        </div>
+        <form id="progressForm" class="stack-form">
+          <input type="text" name="title" placeholder="공정 / 업무명" required>
+          <div class="form-row">
+            <input type="number" name="progress" placeholder="진행률(0~100)" min="0" max="100" required>
+            <button type="submit" class="primary-button">리포트 추가</button>
+          </div>
+        </form>
+        <div id="progressList" class="progress-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Notes</p>
+            <h2>메모 / 노트</h2>
+          </div>
+        </div>
+        <form id="noteForm" class="stack-form">
+          <input type="text" name="title" placeholder="메모 제목" required>
+          <textarea name="content" rows="4" placeholder="중요 사항을 기록하세요." required></textarea>
+          <button type="submit" class="primary-button">메모 저장</button>
+        </form>
+        <ul id="noteList" class="item-list note-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
